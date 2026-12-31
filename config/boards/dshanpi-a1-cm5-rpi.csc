@@ -12,12 +12,8 @@ BOOT_FDT_FILE="rockchip/rk3576-100ask-dshanpi-a1-cm5-rpi.dtb"
 IMAGE_PARTITION_TABLE="gpt"
 
 # AIC8800 Bluetooth; Wi-Fi needs nothing here
-DSHANPI_AIC8800_ENABLE="${DSHANPI_AIC8800_ENABLE:-yes}"
-
-if [[ "${DSHANPI_AIC8800_ENABLE}" == "yes" ]]; then
-	AIC8800_BT_UART="/dev/ttyS7"
-	enable_extension "aic8800-bluetooth"
-fi
+AIC8800_BT_UART="/dev/ttyS7"
+enable_extension "aic8800-bluetooth"
 
 function post_family_config__dshanpi_a1_cm5_use_mainline_uboot() {
 	display_alert "$BOARD" "Using mainline U-Boot for $BOARD / $BRANCH" "info"
